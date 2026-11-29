@@ -13,6 +13,7 @@ const vueGalerie = document.querySelector("#vue-galerie");
 const vueAjout = document.querySelector("#vue-ajout");
 const boutonAjouterPhoto = document.querySelector("#bouton-ajouter-photo");
 const boutonRetour = document.querySelector("#bouton-retour");
+const galerieModale = document.querySelector(".modale-galerie");
 
 
 // Récupération des travaux depuis l'API
@@ -119,16 +120,43 @@ if (token) {
   });
 }
 
+
 // Modale //
 
+// Remet la modale dans son état de départ //
 function reinitialiserModale() {
   vueGalerie.classList.remove("cache");
   vueAjout.classList.add("cache");
   boutonRetour.classList.add("cache");
 }
 
+// Affiche les photos dans la modale, avec un bouton poubelle sur chacune
+function afficherGalerieModale() {
+  galerieModale.textContent = "";
+  for (let i = 0; i < projets.length; i++) {
+    const figure = document.createElement("figure");
+
+    const image = document.createElement("img");
+    image.src = projets[i].imageUrl;
+    image.alt = projets[i].title;
+    image.classList.add("photo-modale");
+
+    const boutonSupprimer = document.createElement("button");
+    boutonSupprimer.classList.add("bouton-supprimer");
+
+    const iconePoubelle = document.createElement("img");
+    iconePoubelle.src = "./assets/icons/poubelle.svg";
+    iconePoubelle.alt = "icone poubelle";
+
+    boutonSupprimer.appendChild(iconePoubelle);
+    figure.append(image, boutonSupprimer);
+    galerieModale.appendChild(figure);
+  }
+}
+
 boutonModifier.addEventListener("click", function () {
   reinitialiserModale();
+  afficherGalerieModale();
   modale.classList.remove("cache");
 });
 
@@ -155,3 +183,4 @@ boutonRetour.addEventListener("click", function () {
   vueGalerie.classList.remove("cache");
   boutonRetour.classList.add("cache");
 });
+

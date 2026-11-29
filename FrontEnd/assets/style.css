@@ -411,6 +411,15 @@ nav li.courant {
 	min-height: 332px;
 }
 
+.modale-galerie figure {
+	position: relative;
+	width: 76px;
+}
+
+.photo-modale {
+	width: 100%;
+}
+
 .modale-contenu hr {
 	width: 420px;
 	border: none;
