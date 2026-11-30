@@ -541,3 +541,23 @@ nav li.courant {
 	border-radius: 60px;
 	cursor: pointer;
 }
+
+.bouton-supprimer {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	width: 17px;
+	height: 17px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	background-color: black;
+	border: none;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.bouton-supprimer img {
+	width: 9px;
+}
