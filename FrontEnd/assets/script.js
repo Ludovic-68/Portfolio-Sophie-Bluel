@@ -13,7 +13,7 @@ const vueGalerie = document.querySelector("#vue-galerie");
 const vueAjout = document.querySelector("#vue-ajout");
 const boutonAjouterPhoto = document.querySelector("#bouton-ajouter-photo");
 const boutonRetour = document.querySelector("#bouton-retour");
-const galerieModale = document.querySelector(".modale-galerie");
+const galerieModale = document.querySelector(".modale-galerie"); 
 
 
 // Récupération des travaux depuis l'API
@@ -144,6 +144,10 @@ function afficherGalerieModale() {
     const boutonSupprimer = document.createElement("button");
     boutonSupprimer.classList.add("bouton-supprimer");
 
+    boutonSupprimer.addEventListener("click", () => {
+    supprimerTravail(projets[i].id);
+    })
+
     const iconePoubelle = document.createElement("img");
     iconePoubelle.src = "./assets/icons/poubelle.svg";
     iconePoubelle.alt = "icone poubelle";
@@ -169,6 +173,21 @@ modale.addEventListener("click", function (event) {
     modale.classList.add("cache");
   }
 });
+
+// Supprime un travail dans l'API (le token prouve qu'on est connecté)
+async function supprimerTravail(id) {
+  const url = `http://localhost:5678/api/works/${id}`;
+  const token = localStorage.getItem("token");
+
+  const reponse = await fetch(url, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+
+  console.log("Statut :", reponse.status);
+}
 
 // Passer de la galerie au formulaire d'ajout
 boutonAjouterPhoto.addEventListener("click", function () {
