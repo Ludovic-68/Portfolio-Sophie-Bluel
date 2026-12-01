@@ -1,5 +1,11 @@
-// Sélection des éléments HTML
+// La classe "cache" sert à montrer ou cacher un élément :
+// - dans le CSS, chaque règle #élément.cache vaut display: none (l'élément disparaît)
+// - dans le JS, classList.add("cache") cache l'élément et classList.remove("cache") l'affiche
+// Elle est utilisée pour : le bandeau "Mode édition", le bouton "modifier", les filtres,
+// la modale, et ses deux vues (galerie et formulaire d'ajout).
 
+
+// Sélection des éléments HTML
 let projets = []; // Liste de tous les projets, remplie par getWorks()
 const gallery = document.querySelector(".gallery");
 const filters = document.querySelector(".filters");
@@ -14,10 +20,10 @@ const vueAjout = document.querySelector("#vue-ajout");
 const boutonAjouterPhoto = document.querySelector("#bouton-ajouter-photo");
 const boutonRetour = document.querySelector("#bouton-retour");
 const galerieModale = document.querySelector(".modale-galerie"); 
+const formulaireAjout = document.querySelector("#formulaire-ajout");
 
 
 // Récupération des travaux depuis l'API
-
 async function getWorks() {
   const url = "http://localhost:5678/api/works";
   try {
@@ -40,6 +46,7 @@ function afficherGalerie(liste) {
   }
 }
 
+// Affiche un projet dans la galerie
 function afficherProjet(projet) { 
   const figure = document.createElement("figure");
   const image = document.createElement("img");
@@ -51,8 +58,7 @@ function afficherProjet(projet) {
   gallery.appendChild(figure);
 }
 
-// Récupération des données getCategories de l'API (Filtres)
-
+// Affiche le bouton "Tous" pour réinitialiser les filtres
 function afficherBoutonTous() {
   const bouton = document.createElement("button");
   bouton.textContent = "Tous";
@@ -68,6 +74,7 @@ function afficherBoutonTous() {
 }
 afficherBoutonTous();
 
+// Récupération des catégories depuis l'API
 async function getCategories() {
   const url = "http://localhost:5678/api/categories";
   try {
@@ -78,7 +85,13 @@ async function getCategories() {
 
     const categories = await reponse.json();
     for (let i = 0; i < categories.length; i++) {
-        afficherCategorie(categories[i]);
+      afficherCategorie(categories[i]);
+
+      // Ajoute la catégorie dans la liste déroulante du formulaire d'ajout
+      const option = document.createElement("option");
+      option.value = categories[i].id;
+      option.textContent = categories[i].name;
+      document.querySelector("#categorie-photo").appendChild(option);
     }
   } catch (erreur) {
     console.error(erreur.message);
@@ -86,6 +99,7 @@ async function getCategories() {
 }
 getCategories();
 
+// Affiche un bouton pour chaque catégorie, qui filtre les projets
 function afficherCategorie(categorie) {
   const bouton = document.createElement("button");
   bouton.textContent = categorie.name;
@@ -106,7 +120,6 @@ function afficherCategorie(categorie) {
 }
 
 // LocalStorage : Token
-
 if (token) {
   bandeau.classList.remove("cache"); // Affiche le bandeau si l'utilisateur est connecté
   boutonModifier.classList.remove("cache"); // Affiche le bouton "modifier" si l'utilisateur est connecté
@@ -158,16 +171,19 @@ function afficherGalerieModale() {
   }
 }
 
+// Ouvre la modale quand on clique sur le bouton "modifier"
 boutonModifier.addEventListener("click", function () {
   reinitialiserModale();
   afficherGalerieModale();
   modale.classList.remove("cache");
 });
 
+// Ferme la modale quand on clique sur le bouton "X"
 boutonFermer.addEventListener("click", function () {
   modale.classList.add("cache");
 });
 
+// Ferme la modale quand on clique en dehors de la modale
 modale.addEventListener("click", function (event) {
   if (event.target === modale) {
     modale.classList.add("cache");
@@ -199,7 +215,6 @@ async function supprimerTravail(id) {
   }
 }
 
-
 // Passer de la galerie au formulaire d'ajout
 boutonAjouterPhoto.addEventListener("click", function () {
   vueGalerie.classList.add("cache");
@@ -214,3 +229,28 @@ boutonRetour.addEventListener("click", function () {
   boutonRetour.classList.add("cache");
 });
 
+
+// Formulaire d'ajout de photo //
+
+formulaireAjout.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const image = document.querySelector("#fichier-photo").files[0];
+  const titre = document.querySelector("#titre-photo").value;
+  const categorie = document.querySelector("#categorie-photo").value;
+
+  const donnees = new FormData();
+  donnees.append("image", image);
+  donnees.append("title", titre);
+  donnees.append("category", categorie);
+
+  const reponse = await fetch("http://localhost:5678/api/works", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    body: donnees
+  });
+
+  console.log("Statut :", reponse.status);
+});
