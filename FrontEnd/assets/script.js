@@ -145,8 +145,8 @@ function afficherGalerieModale() {
     boutonSupprimer.classList.add("bouton-supprimer");
 
     boutonSupprimer.addEventListener("click", () => {
-    supprimerTravail(projets[i].id);
-    })
+      supprimerTravail(projets[i].id);
+    });
 
     const iconePoubelle = document.createElement("img");
     iconePoubelle.src = "./assets/icons/poubelle.svg";
@@ -177,7 +177,6 @@ modale.addEventListener("click", function (event) {
 // Supprime un travail dans l'API (le token prouve qu'on est connecté)
 async function supprimerTravail(id) {
   const url = `http://localhost:5678/api/works/${id}`;
-  const token = localStorage.getItem("token");
 
   try {
     const reponse = await fetch(url, {
@@ -194,7 +193,6 @@ async function supprimerTravail(id) {
       alert("Votre projet n'a pas pu être supprimé");
     }
 
-    console.log("Statut :", reponse.status);
   } catch (erreur) {
     alert("Problème de connexion avec le serveur");
     console.error(erreur.message);
