@@ -179,15 +179,28 @@ async function supprimerTravail(id) {
   const url = `http://localhost:5678/api/works/${id}`;
   const token = localStorage.getItem("token");
 
-  const reponse = await fetch(url, {
-    method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  });
+  try {
+    const reponse = await fetch(url, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
 
-  console.log("Statut :", reponse.status);
+    if (reponse.ok) {
+      await getWorks();
+      afficherGalerieModale();
+    } else {
+      alert("Votre projet n'a pas pu être supprimé");
+    }
+
+    console.log("Statut :", reponse.status);
+  } catch (erreur) {
+    alert("Problème de connexion avec le serveur");
+    console.error(erreur.message);
+  }
 }
+
 
 // Passer de la galerie au formulaire d'ajout
 boutonAjouterPhoto.addEventListener("click", function () {
