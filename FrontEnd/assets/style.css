@@ -561,3 +561,16 @@ nav li.courant {
 .bouton-supprimer img {
 	width: 9px;
 }
+
+.zone-photo img.apercu {
+	width: auto;
+	height: 169px;
+}
+
+.zone-photo label.cache {
+	display: none;
+}
+
+.zone-photo p.cache {
+	display: none;
+}

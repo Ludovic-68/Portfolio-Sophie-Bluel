@@ -21,6 +21,8 @@ const boutonAjouterPhoto = document.querySelector("#bouton-ajouter-photo");
 const boutonRetour = document.querySelector("#bouton-retour");
 const galerieModale = document.querySelector(".modale-galerie"); 
 const formulaireAjout = document.querySelector("#formulaire-ajout");
+const champPhoto = document.querySelector("#fichier-photo");
+
 
 
 // Récupération des travaux depuis l'API
@@ -232,6 +234,7 @@ boutonRetour.addEventListener("click", function () {
 
 // Formulaire d'ajout de photo //
 
+
 formulaireAjout.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -239,18 +242,49 @@ formulaireAjout.addEventListener("submit", async (event) => {
   const titre = document.querySelector("#titre-photo").value;
   const categorie = document.querySelector("#categorie-photo").value;
 
+   if (!image || !titre.trim() || !categorie) {
+    alert("Veuillez remplir tous les champs.");
+    return;
+  }
+
   const donnees = new FormData();
   donnees.append("image", image);
   donnees.append("title", titre);
   donnees.append("category", categorie);
 
-  const reponse = await fetch("http://localhost:5678/api/works", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`
-    },
-    body: donnees
-  });
+  try {
+    const reponse = await fetch("http://localhost:5678/api/works", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: donnees
+    });
 
-  console.log("Statut :", reponse.status);
+    if (reponse.ok) {
+      await getWorks();
+      afficherGalerieModale();
+      reinitialiserModale();
+    } else {
+      alert("Votre projet n'a pas pu être ajouté");
+    }
+  } catch (erreur) {
+    alert("Problème de connexion avec le serveur");
+    console.error(erreur.message);
+  }
+});
+
+// Affiche un aperçu de la photo sélectionnée dans le formulaire
+champPhoto.addEventListener("change", () => {
+  const fichier = champPhoto.files[0];
+
+  if (!fichier) return;//
+
+  const apercu = document.querySelector(".zone-photo img");
+  apercu.src = URL.createObjectURL(fichier);
+  apercu.alt = "Aperçu de la photo sélectionnée";
+
+  apercu.classList.add("apercu");
+  document.querySelector(".zone-photo label").classList.add("cache");
+  document.querySelector(".zone-photo p").classList.add("cache");
 });
