@@ -265,6 +265,12 @@ formulaireAjout.addEventListener("submit", async (event) => {
       await getWorks();
       afficherGalerieModale();
       reinitialiserModale();
+      formulaireAjout.reset();
+      document.querySelector(".zone-photo img").src = "./assets/icons/image.svg";
+      document.querySelector(".zone-photo img").alt = "";
+      document.querySelector(".zone-photo img").classList.remove("apercu");
+      document.querySelector(".zone-photo label").classList.remove("cache");
+      document.querySelector(".zone-photo p").classList.remove("cache");
     } else {
       alert("Votre projet n'a pas pu être ajouté");
     }
