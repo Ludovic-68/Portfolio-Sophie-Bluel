@@ -47,6 +47,9 @@ table {
 	border-spacing: 0;
 }
 /** end reset css**/
+
+/* ========== PAGE D'ACCUEIL (index.html) ========== */
+
 body {
 	max-width: 1140px;
 	margin:auto;
@@ -235,7 +238,7 @@ nav li.courant {
 	font-weight: 600;
 }
 
-/* Page de connexion login.html */
+/* ========== PAGE DE CONNEXION (login.html) ========== */
 
 #login {
 	width: 380px;
@@ -296,6 +299,8 @@ nav li.courant {
 	text-align: center;
 }
 
+/* ========== PAGE D'ACCUEIL : mode édition (utilisateur connecté) ========== */
+
 #mode-edition {
 	width: 100%;
 	display: flex;
@@ -345,7 +350,7 @@ nav li.courant {
 }
 
 
-/* Modale */
+/* ========== MODALE : fond, contenu et galerie photo ========== */
 
 #modale.cache {
 	display: none;
@@ -451,7 +456,27 @@ nav li.courant {
 	display: none;
 }
 
-/* Modale ajout photo*/
+.bouton-supprimer {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	width: 17px;
+	height: 17px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	background-color: black;
+	border: none;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.bouton-supprimer img {
+	width: 9px;
+}
+
+/* ========== MODALE : formulaire d'ajout photo ========== */
 
 .zone-photo {
 	display: flex;
@@ -542,27 +567,7 @@ nav li.courant {
 	cursor: pointer;
 }
 
-.bouton-supprimer {
-	position: absolute;
-	top: 5px;
-	right: 5px;
-	width: 17px;
-	height: 17px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	padding: 0;
-	background-color: black;
-	border: none;
-	border-radius: 2px;
-	cursor: pointer;
-}
-
-.bouton-supprimer img {
-	width: 9px;
-}
-
-/* Styles pour l'image d'aperçu de la photo sélectionnée */
+/* ========== MODALE : aperçu de la photo sélectionnée ========== */
 
 .zone-photo img.apercu {
 	width: auto;
