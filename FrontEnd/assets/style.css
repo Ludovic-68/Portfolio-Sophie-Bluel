@@ -562,6 +562,8 @@ nav li.courant {
 	width: 9px;
 }
 
+/* Styles pour l'image d'aperçu de la photo sélectionnée */
+
 .zone-photo img.apercu {
 	width: auto;
 	height: 169px;
